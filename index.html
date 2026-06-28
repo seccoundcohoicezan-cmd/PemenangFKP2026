@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festival Karakter Pelajar 2026 — Pengumuman Pemenang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#3aa0e0;
+    --sky-deep:#1f6fb2;
+    --leaf:#5bb947;
+    --leaf-deep:#3d8f2e;
+    --sun:#ffc233;
+    --sun-deep:#f59e0b;
+    --coral:#ff6b4a;
+    --berry:#e8467c;
+    --ink:#1f3a4d;
+    --ink-soft:#5a7384;
+    --cream:#fbf7ee;
+    --card:#ffffff;
+    --gold:#f6a416;
+    --shadow:0 18px 40px -18px rgba(31,58,77,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2',cursive}
+
+  /* ---------- decorative blobs ---------- */
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;z-index:0;pointer-events:none}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:80px 24px 60px;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #ffe9b0 0%, #ffd36b 24%, #ffb347 42%, transparent 70%),
+      linear-gradient(180deg, #fff6e0 0%, #eaf7ff 55%, #e6f6e1 100%);
+    overflow:hidden;
+  }
+  .sun{
+    position:absolute;top:6vh;left:50%;transform:translateX(-50%);
+    width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle at 50% 45%, #fff3c4, var(--sun) 60%, var(--sun-deep));
+    box-shadow:0 0 0 14px rgba(255,194,51,.25),0 0 90px 30px rgba(255,194,51,.35);
+    animation:bob 6s ease-in-out infinite;
+  }
+  .sun::before{
+    content:"";position:absolute;inset:-34px;border-radius:50%;
+    background:conic-gradient(from 0deg, transparent 0 8deg, rgba(255,194,51,.55) 8deg 14deg, transparent 14deg 30deg);
+    -webkit-mask:radial-gradient(transparent 56%, #000 57%);
+    mask:radial-gradient(transparent 56%, #000 57%);
+    animation:spin 40s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes bob{50%{transform:translate(-50%,-12px)}}
+  .hill{position:absolute;bottom:0;left:0;width:100%;z-index:0}
+  .hero-inner{position:relative;z-index:2;max-width:820px;margin-top:120px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:2px solid #ffe1a8;color:var(--sun-deep);
+    font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:8px 18px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;font-weight:800;
+    color:var(--sky-deep);text-shadow:0 3px 0 rgba(255,255,255,.7);
+  }
+  .hero h1 .pop{color:var(--coral)}
+  .hero h1 .pop2{color:var(--leaf-deep)}
+  .hero p.lead{
+    margin:20px auto 0;max-width:560px;font-size:clamp(1rem,2.4vw,1.2rem);
+    color:var(--ink-soft);font-weight:500;line-height:1.55;
+  }
+  .scroll-cue{
+    margin-top:46px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--sky-deep);font-weight:700;font-size:.85rem;letter-spacing:.05em;
+    background:none;border:none;cursor:pointer;font-family:inherit;
+  }
+  .scroll-cue .arrow{
+    width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow);
+    display:grid;place-items:center;animation:bob 2s ease-in-out infinite;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  .section{position:relative;padding:90px 20px;overflow:hidden}
+  .section.voter{background:linear-gradient(180deg,#e6f6e1,#dff0fb)}
+  .section.fav{background:linear-gradient(180deg,#dff0fb,#fff0f5)}
+  .section-head{max-width:760px;margin:0 auto 14px;text-align:center;position:relative;z-index:2}
+  .badge-cat{
+    display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:999px;
+    font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+    box-shadow:var(--shadow);
+  }
+  .voter .badge-cat{background:linear-gradient(120deg,var(--leaf),var(--leaf-deep))}
+  .fav .badge-cat{background:linear-gradient(120deg,var(--berry),var(--coral))}
+  .section-head h2{font-size:clamp(2rem,5vw,3.1rem);margin-top:18px;line-height:1.05;color:var(--ink)}
+  .section-head .prize{
+    margin:18px auto 0;max-width:620px;background:#fff;border-radius:18px;padding:16px 22px;
+    box-shadow:var(--shadow);font-weight:500;color:var(--ink-soft);font-size:.98rem;line-height:1.5;
+    border:2px dashed #ffd98a;display:flex;gap:12px;align-items:flex-start;text-align:left;
+  }
+  .prize .gift{font-size:1.6rem;line-height:1}
+  .hint{
+    text-align:center;color:var(--ink-soft);font-weight:600;font-size:.85rem;margin:26px 0 8px;
+    display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:2;
+  }
+  .hint .swipe{animation:swipe 1.8s ease-in-out infinite;display:inline-block}
+  @keyframes swipe{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+  /* ---------- CAROUSEL ---------- */
+  .stage{position:relative;z-index:2;max-width:560px;margin:8px auto 0;padding:0 8px}
+  .track-wrap{overflow:hidden;border-radius:28px}
+  .track{display:flex;transition:transform .55s cubic-bezier(.22,.85,.3,1)}
+  .slide{min-width:100%;padding:26px 14px;display:flex;justify-content:center}
+
+  .winner-card{
+    width:100%;max-width:480px;background:var(--card);border-radius:26px;
+    box-shadow:var(--shadow);padding:30px 26px 26px;position:relative;text-align:center;
+    border:1px solid #f0e9d8;
+  }
+  .winner-card .rank-tab{
+    position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    min-width:54px;height:44px;padding:0 14px;border-radius:14px;color:#fff;
+    font-family:'Baloo 2';font-weight:800;font-size:1.25rem;display:grid;place-items:center;
+    box-shadow:var(--shadow);white-space:nowrap;
+  }
+  .r5{background:linear-gradient(120deg,#9aa7b2,#6f8090)}
+  .r4{background:linear-gradient(120deg,#b08968,#8a5a3c)}
+  .r3{background:linear-gradient(120deg,#cd7f32,#a85e1a)}
+  .r2{background:linear-gradient(120deg,#c0c7d0,#8b97a6)}
+  .r1{background:linear-gradient(120deg,var(--sun),var(--sun-deep))}
+
+  .medal{font-size:2.4rem;margin-top:10px;line-height:1}
+  .winner-card.champ{
+    border:3px solid var(--gold);
+    background:linear-gradient(180deg,#fffdf5,#fff7e6);
+    box-shadow:0 24px 60px -20px rgba(246,164,22,.55);
+  }
+  .winner-card.champ::after{
+    content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);
+  }
+  .crown{font-size:2.8rem;line-height:1;animation:bob 3s ease-in-out infinite}
+  .avatar{
+    width:104px;height:104px;border-radius:50%;margin:14px auto 0;display:grid;place-items:center;
+    font-family:'Baloo 2';font-weight:800;font-size:2.2rem;color:#fff;
+    border:5px solid #fff;box-shadow:var(--shadow);
+  }
+  .winner-card h3{font-size:1.5rem;margin-top:16px;color:var(--ink);line-height:1.15}
+  .school{color:var(--ink-soft);font-weight:600;font-size:.95rem;margin-top:6px}
+  .stat-row{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .chip{
+    background:var(--cream);border-radius:12px;padding:8px 14px;font-weight:700;font-size:.82rem;
+    color:var(--ink-soft);border:1px solid #efe7d4;
+  }
+  .chip b{color:var(--ink);font-family:'Baloo 2'}
+  .points{
+    margin-top:18px;display:inline-flex;align-items:baseline;gap:6px;
+    background:linear-gradient(120deg,var(--sun),var(--sun-deep));color:#3d2c00;
+    padding:12px 22px;border-radius:16px;box-shadow:var(--shadow);
+  }
+  .points .num{font-family:'Baloo 2';font-weight:800;font-size:1.7rem}
+  .points .lbl{font-weight:700;font-size:.85rem}
+  .reward-tag{
+    margin-top:16px;display:inline-block;font-weight:700;font-size:.82rem;
+    color:var(--berry);background:#ffeef4;padding:8px 16px;border-radius:999px;
+  }
+  .voter .reward-tag{color:var(--leaf-deep);background:#e9f8e4}
+
+  /* nav */
+  .car-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px}
+  .arrow-btn{
+    width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;background:#fff;
+    box-shadow:var(--shadow);font-size:1.3rem;color:var(--sky-deep);display:grid;place-items:center;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .arrow-btn:hover{transform:scale(1.08)}
+  .arrow-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+  .dots{display:flex;gap:10px}
+  .dot{width:11px;height:11px;border-radius:50%;background:#cdd9e2;border:none;cursor:pointer;transition:all .25s}
+  .dot.active{width:30px;border-radius:6px;background:var(--sun-deep)}
+  .voter .dot.active{background:var(--leaf-deep)}
+  .fav .dot.active{background:var(--berry)}
+
+  /* duta banner */
+  .duta{
+    position:relative;z-index:2;max-width:680px;margin:50px auto 0;text-align:center;
+    background:linear-gradient(120deg,var(--sky),var(--sky-deep));color:#fff;
+    border-radius:22px;padding:24px 26px;box-shadow:var(--shadow);
+  }
+  .duta b{font-family:'Baloo 2';font-size:1.15rem;display:block;margin-bottom:4px}
+  .duta span{opacity:.92;font-weight:500;font-size:.95rem}
+
+  /* ---------- COMING SOON ---------- */
+  .summit{
+    position:relative;padding:100px 20px;text-align:center;overflow:hidden;
+    background:linear-gradient(160deg,#16324a 0%,#1f6fb2 60%,#3d8f2e 130%);
+    color:#fff;
+  }
+  .summit .blob{filter:blur(40px);opacity:.45}
+  .soon-tag{
+    display:inline-block;font-weight:800;letter-spacing:.25em;font-size:.85rem;text-transform:uppercase;
+    color:var(--sun);border:2px solid rgba(255,194,51,.5);padding:8px 20px;border-radius:999px;
+    position:relative;z-index:2;
+  }
+  .summit h2{
+    font-size:clamp(2.2rem,6vw,4rem);margin-top:22px;line-height:1.02;position:relative;z-index:2;
+    text-shadow:0 4px 16px rgba(0,0,0,.25);
+  }
+  .summit h2 .fire{color:var(--sun)}
+  .summit .where{
+    position:relative;z-index:2;max-width:680px;margin:18px auto 0;font-size:1.05rem;font-weight:600;
+    line-height:1.55;color:#dff0fb;
+  }
+  .summit .tag2{position:relative;z-index:2;margin-top:10px;color:#cfe9ff;font-weight:500}
+  .when-card{
+    position:relative;z-index:2;max-width:680px;margin:30px auto 0;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+    border-radius:20px;padding:18px 24px;backdrop-filter:blur(6px);
+    font-weight:700;font-size:1.1rem;
+  }
+  .gels{position:relative;z-index:2;max-width:820px;margin:40px auto 0;display:grid;gap:14px}
+  .gels .lbl-row{font-weight:700;color:var(--sun);letter-spacing:.05em;margin-bottom:2px}
+  .gel{
+    display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.96);color:var(--ink);
+    border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);text-align:left;
+  }
+  .gel .g-num{
+    flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    font-family:'Baloo 2';font-weight:800;color:#fff;font-size:.9rem;line-height:1;text-align:center;
+    background:linear-gradient(120deg,var(--sky),var(--sky-deep));
+  }
+  .gel .g-body{flex:1}
+  .gel .g-month{font-family:'Baloo 2';font-weight:800;font-size:1.15rem}
+  .gel .g-sub{color:var(--ink-soft);font-weight:600;font-size:.88rem}
+  .gel .g-count{
+    flex:none;font-family:'Baloo 2';font-weight:800;font-size:1.05rem;color:#fff;
+    background:linear-gradient(120deg,var(--leaf),var(--leaf-deep));padding:8px 16px;border-radius:12px;
+    white-space:nowrap;
+  }
+  .gel:nth-child(2) .g-num{background:linear-gradient(120deg,#9aa7b2,#6f8090)}
+  .gel:nth-child(3) .g-num{background:linear-gradient(120deg,#cd7f32,#a85e1a)}
+  .gel:nth-child(4) .g-num{background:linear-gradient(120deg,var(--coral),var(--berry))}
+  .gel:nth-child(5) .g-num{background:linear-gradient(120deg,var(--leaf),var(--leaf-deep))}
+  .gel:nth-child(6) .g-num{background:linear-gradient(120deg,var(--sun),var(--sun-deep));color:#3d2c00}
+
+  /* ---------- CERTIFICATES ---------- */
+  .certs{position:relative;padding:90px 20px;background:linear-gradient(180deg,#fff0f5,#fbf7ee);overflow:hidden}
+  .certs .blob{filter:blur(8px)}
+  .cert-grid{position:relative;z-index:2;max-width:1180px;margin:34px auto 0;display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  .cert-item{display:flex;flex-direction:column;align-items:center}
+  .cert-label{
+    font-family:'Baloo 2';font-weight:800;font-size:1.05rem;color:var(--ink);margin-bottom:14px;
+    display:flex;align-items:center;gap:8px;text-align:center;
+  }
+  .cert-frame{
+    width:100%;aspect-ratio:1.5/1;border-radius:14px;overflow:hidden;
+    box-shadow:0 22px 50px -18px rgba(20,40,60,.5);background:#fff;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .cert-frame:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 30px 60px -18px rgba(20,40,60,.55)}
+  .cert-frame svg{display:block;width:100%;height:100%}
+  .cert-note{
+    position:relative;z-index:2;max-width:720px;margin:36px auto 0;text-align:center;
+    color:var(--ink-soft);font-weight:500;font-size:.92rem;line-height:1.55;
+    background:#fff;border-radius:16px;padding:16px 22px;box-shadow:var(--shadow);
+  }
+
+
+  footer{
+    position:relative;
+    background:#16324a;
+    color:#9db6c7;
+    text-align:center;
+    padding:46px 24px;
+    font-size:.92rem;
+    font-weight:500;
+    line-height:1.7;
+  }
+  footer .f-wave{position:absolute;top:-1px;left:0;width:100%;height:40px;display:block}
+  footer .f-title{font-size:1.15rem;color:#fff;font-family:'Baloo 2';font-weight:800;display:block;margin-bottom:6px}
+  footer .f-divider{
+    width:60px;height:3px;border-radius:2px;margin:14px auto;
+    background:linear-gradient(90deg,var(--sun),var(--coral),var(--leaf));
+  }
+  footer .f-sub{color:#7f9bb0;font-size:.85rem}
+  footer b{color:#fff;font-family:'Baloo 2'}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:all .7s cubic-bezier(.2,.8,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:520px){
+    .winner-card{padding:28px 18px 22px}
+    .arrow-btn{width:48px;height:48px}
+    .gel{flex-wrap:wrap}
+    .gel .g-count{margin-left:auto}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="sun"></div>
+  <svg class="hill" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#9ad36f" d="M0,224 C220,140 420,260 720,210 C1010,162 1240,250 1440,200 L1440,320 L0,320 Z"></path>
+    <path fill="#5bb947" d="M0,270 C260,210 520,300 820,256 C1120,212 1300,300 1440,260 L1440,320 L0,320 Z"></path>
+  </svg>
+  <div class="hero-inner">
+    <span class="eyebrow">🌟 Festival Karakter Pelajar 2026</span>
+    <h1>Selamat<br>Kepada Para <span class="pop">Pemenang</span> <span class="pop2">Kita!</span></h1>
+    <p class="lead">Geser dari juara 5 menuju juara utama. Setiap nama di sini adalah peserta terbaik yang memeriahkan festival tahun ini.</p>
+    <button class="scroll-cue" onclick="document.getElementById('voter').scrollIntoView()">
+      Mulai lihat pemenang
+      <span class="arrow">⌄</span>
+    </button>
+  </div>
+</section>
+
+<!-- ===================== KATEGORI 1: VOTER ===================== -->
+<section class="section voter" id="voter">
+  <span class="blob" style="background:#5bb947;width:260px;height:260px;top:-60px;left:-80px"></span>
+  <span class="blob" style="background:#ffc233;width:200px;height:200px;bottom:40px;right:-60px"></span>
+  <div class="section-head reveal">
+    <span class="badge-cat">🗳️ Kategori Voter Teraktif</span>
+    <h2>5 Voter Paling Aktif</h2>
+    <div class="prize">
+      <span class="gift">🎁</span>
+      <span>Setiap pemenang berhak atas <b>Tumbler Eksklusif</b> + <b>Sertifikat Penghargaan Kontribusi</b> atas dedikasinya memeriahkan Festival Karakter Pelajar 2026.</span>
+    </div>
+  </div>
+  <p class="hint reveal">Geser untuk melihat dari juara 5 ke juara 1 <span class="swipe">👉</span></p>
+
+  <div class="stage">
+    <div class="track-wrap">
+      <div class="track" id="trackVoter"></div>
+    </div>
+    <div class="car-nav">
+      <button class="arrow-btn" id="prevVoter" aria-label="Sebelumnya">‹</button>
+      <div class="dots" id="dotsVoter"></div>
+      <button class="arrow-btn" id="nextVoter" aria-label="Berikutnya">›</button>
+    </div>
+  </div>
+
+  <div class="duta reveal">
+    <b>🎓 Duta Teladan Universitas STEKOM</b>
+    <span>Setiap peserta otomatis menjadi bagian dari Duta Teladan Universitas STEKOM.</span>
+  </div>
+</section>
+
+<!-- ===================== KATEGORI 2: TERFAVORIT ===================== -->
+<section class="section fav" id="fav">
+  <span class="blob" style="background:#ff6b4a;width:240px;height:240px;top:-50px;right:-70px"></span>
+  <span class="blob" style="background:#3aa0e0;width:220px;height:220px;bottom:20px;left:-70px"></span>
+  <div class="section-head reveal">
+    <span class="badge-cat">⭐ Peserta Terfavorit</span>
+    <h2>5 Peserta Terfavorit</h2>
+    <div class="prize">
+      <span class="gift">📱</span>
+      <span><b>Juara 1 &amp; 2</b> mendapatkan <b>HP Baru</b> + Sertifikat Penghargaan Siswa Terfavorit. <b>Juara 3–5</b> mendapatkan <b>Tumbler</b> + Sertifikat Penghargaan Siswa Terfavorit.</span>
+    </div>
+  </div>
+  <p class="hint reveal">Geser untuk melihat dari juara 5 ke juara 1 <span class="swipe">👉</span></p>
+
+  <div class="stage">
+    <div class="track-wrap">
+      <div class="track" id="trackFav"></div>
+    </div>
+    <div class="car-nav">
+      <button class="arrow-btn" id="prevFav" aria-label="Sebelumnya">‹</button>
+      <div class="dots" id="dotsFav"></div>
+      <button class="arrow-btn" id="nextFav" aria-label="Berikutnya">›</button>
+    </div>
+  </div>
+
+  <div class="duta reveal">
+    <b>🎓 Duta Teladan Universitas STEKOM</b>
+    <span>Setiap peserta otomatis menjadi bagian dari Duta Teladan Universitas STEKOM.</span>
+  </div>
+</section>
+
+<!-- ===================== SERTIFIKAT ===================== -->
+<section class="certs" id="sertifikat">
+  <span class="blob" style="background:#ffd98a;width:300px;height:300px;top:-80px;right:-60px;opacity:.5"></span>
+  <span class="blob" style="background:#7ec8ff;width:260px;height:260px;bottom:-60px;left:-50px;opacity:.45"></span>
+  <div class="section-head reveal">
+    <span class="badge-cat" style="background:linear-gradient(120deg,var(--gold),var(--sun-deep))">📜 Penyerahan Sertifikat</span>
+    <h2>Visualisasi Sertifikat Penghargaan</h2>
+    <div class="prize" style="border-color:#cdd9e2">
+      <span class="gift">🏅</span>
+      <span>Tiga jenis sertifikat resmi Festival Karakter Pelajar 2026 yang diterbitkan Universitas STEKOM untuk para peserta dan pemenang.</span>
+    </div>
+  </div>
+
+  <div class="cert-grid" id="certGrid"></div>
+
+  <p class="cert-note reveal">Pratinjau ini adalah visualisasi desain. Nama peserta dan tanda tangan resmi akan dilengkapi pada sertifikat cetak/digital yang diterbitkan.</p>
+</section>
+
+<!-- ===================== COMING SOON ===================== -->
+<section class="summit" id="summit">
+  <span class="blob" style="background:#ffc233;width:320px;height:320px;top:-80px;left:-60px"></span>
+  <span class="blob" style="background:#5bb947;width:280px;height:280px;bottom:-60px;right:-40px"></span>
+  <span class="soon-tag reveal">Coming Soon</span>
+  <h2 class="reveal"><span class="fire">🔥</span> Youth Character Summit 2026 <span class="fire">🔥</span></h2>
+  <p class="where reveal">23 Des 2026 – 2 Jan 2027 · SMKN 1 Gerokgak + SLBN Buleleng + SMKN Banjar Bedugul</p>
+  <p class="tag2 reveal">11 Days 8 Night — Liburan seru sambil belajar, berpetualang, dan membangun karakter!</p>
+  <div class="when-card reveal">🗓️ Tiap bulan akan diumumkan peserta yang lolos</div>
+
+  <div class="gels">
+    <div class="lbl-row reveal">Jadwal pengumuman peserta lolos</div>
+    <div class="gel reveal"><div class="g-num">GEL<br>1</div><div class="g-body"><div class="g-month">Juli</div><div class="g-sub">Gelombang pertama</div></div><div class="g-count">5 peserta</div></div>
+    <div class="gel reveal"><div class="g-num">GEL<br>2</div><div class="g-body"><div class="g-month">Agustus</div><div class="g-sub">Gelombang kedua</div></div><div class="g-count">10 peserta</div></div>
+    <div class="gel reveal"><div class="g-num">GEL<br>3</div><div class="g-body"><div class="g-month">September</div><div class="g-sub">Gelombang ketiga</div></div><div class="g-count">15 peserta</div></div>
+    <div class="gel reveal"><div class="g-num">GEL<br>4</div><div class="g-body"><div class="g-month">Oktober</div><div class="g-sub">Gelombang keempat</div></div><div class="g-count">20 peserta</div></div>
+    <div class="gel reveal"><div class="g-num">GEL<br>5</div><div class="g-body"><div class="g-month">November</div><div class="g-sub">Gelombang kelima</div></div><div class="g-count">50 peserta</div></div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-title">🌟 Festival Karakter Pelajar 2026</span>
+  Dipersembahkan oleh <b>Universitas STEKOM</b>
+  <div class="f-divider"></div>
+  <span class="f-sub">Program Duta Teladan · Kuliahnya Menyenangkan!</span>
+</footer>
+
+<script>
+  /* ---------- DATA (urut juara 5 → 1) ---------- */
+  const voterData = [
+    {rank:5,name:"Zulfa Sity Solechanatun Putri",school:"SMKN 4 Semarang",vote:602,quest:30,points:"4.360"},
+    {rank:4,name:"Ahmad Zyan Fazl Maulana",school:"SMKN 1 Blora",vote:601,quest:166,points:"6.005"},
+    {rank:3,name:"Muhammad Syukron Ma'mun",school:"SMK Diponegoro Banyuputih",vote:662,quest:307,points:"7.580"},
+    {rank:2,name:"Muhammad Irsyad Khairullah",school:"SMKN 1 Blora",vote:626,quest:325,points:"7.960"},
+    {rank:1,name:"Fathma Nailal Husna",school:"SMAN 2 Kudus",vote:700,quest:432,points:"12.460"},
+  ];
+  const favData = [
+    {rank:5,name:"Nadia Enjelika",school:"SMAN 1 Brebes",points:"10.560",reward:"Tumbler + Sertifikat Terfavorit"},
+    {rank:4,name:"Rachelia Afifah Az Zahra",school:"SMKN 2 Slawi",points:"19.295",reward:"Tumbler + Sertifikat Terfavorit"},
+    {rank:3,name:"Syifa Salsabila Aquera",school:"SMAN 1 Klego",points:"26.605",reward:"Tumbler + Sertifikat Terfavorit"},
+    {rank:2,name:"Fathimah Arinal Muna",school:"SMAN 2 Kudus",points:"31.340",reward:"📱 HP Baru + Sertifikat Terfavorit"},
+    {rank:1,name:"Falsa Sya'Bana Khoiri Putri",school:"SMAN 2 Purworejo",points:"39.735",reward:"📱 HP Baru + Sertifikat Terfavorit"},
+  ];
+
+  const medals={1:"👑",2:"🥈",3:"🥉",4:"🏅",5:"🎖️"};
+  const avatarColors={
+    1:"linear-gradient(135deg,#ffc233,#f59e0b)",
+    2:"linear-gradient(135deg,#c0c7d0,#8b97a6)",
+    3:"linear-gradient(135deg,#cd7f32,#a85e1a)",
+    4:"linear-gradient(135deg,#7ec8ff,#3aa0e0)",
+    5:"linear-gradient(135deg,#9adf86,#5bb947)",
+  };
+  const initials = n => n.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+
+  function voterCard(d){
+    const champ = d.rank===1;
+    return `<div class="slide"><div class="winner-card ${champ?'champ':''}">
+      <div class="rank-tab r${d.rank}">${champ?'JUARA 1':'#'+d.rank}</div>
+      <div class="medal">${champ?'<span class="crown">👑</span>':medals[d.rank]}</div>
+      <div class="avatar" style="background:${avatarColors[d.rank]}">${initials(d.name)}</div>
+      <h3>${d.name}</h3>
+      <div class="school">📍 ${d.school}</div>
+      <div class="stat-row">
+        <span class="chip"><b>${d.vote}</b> vote</span>
+        <span class="chip"><b>${d.quest}</b> quest</span>
+      </div>
+      <div class="points"><span class="num">${d.points}</span><span class="lbl">poin</span></div>
+      <div class="reward-tag">🎁 Tumbler + Sertifikat Kontribusi</div>
+    </div></div>`;
+  }
+  function favCard(d){
+    const champ = d.rank===1;
+    return `<div class="slide"><div class="winner-card ${champ?'champ':''}">
+      <div class="rank-tab r${d.rank}">${champ?'JUARA 1':'#'+d.rank}</div>
+      <div class="medal">${champ?'<span class="crown">👑</span>':medals[d.rank]}</div>
+      <div class="avatar" style="background:${avatarColors[d.rank]}">${initials(d.name)}</div>
+      <h3>${d.name}</h3>
+      <div class="school">📍 ${d.school}</div>
+      <div class="points"><span class="num">${d.points}</span><span class="lbl">poin</span></div>
+      <div class="reward-tag">${d.reward}</div>
+    </div></div>`;
+  }
+
+  function buildCarousel({trackId,dotsId,prevId,nextId,data,render}){
+    const track=document.getElementById(trackId);
+    const dots=document.getElementById(dotsId);
+    const prev=document.getElementById(prevId);
+    const next=document.getElementById(nextId);
+    track.innerHTML=data.map(render).join("");
+    dots.innerHTML=data.map((_,i)=>`<button class="dot ${i===0?'active':''}" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join("");
+    let idx=0;
+    const total=data.length;
+    function go(i){
+      idx=Math.max(0,Math.min(total-1,i));
+      track.style.transform=`translateX(-${idx*100}%)`;
+      [...dots.children].forEach((d,k)=>d.classList.toggle('active',k===idx));
+      prev.disabled=idx===0; next.disabled=idx===total-1;
+    }
+    prev.onclick=()=>go(idx-1);
+    next.onclick=()=>go(idx+1);
+    dots.onclick=e=>{const b=e.target.closest('.dot');if(b)go(+b.dataset.i)};
+    // swipe
+    let sx=0,dx=0,drag=false;
+    const wrap=track.parentElement;
+    wrap.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;drag=true},{passive:true});
+    wrap.addEventListener('touchmove',e=>{if(drag)dx=e.touches[0].clientX-sx},{passive:true});
+    wrap.addEventListener('touchend',()=>{if(Math.abs(dx)>45)go(idx+(dx<0?1:-1));dx=0;drag=false});
+    go(0);
+  }
+
+  buildCarousel({trackId:'trackVoter',dotsId:'dotsVoter',prevId:'prevVoter',nextId:'nextVoter',data:voterData,render:voterCard});
+  buildCarousel({trackId:'trackFav',dotsId:'dotsFav',prevId:'prevFav',nextId:'nextFav',data:favData,render:favCard});
+
+  /* ---------- CERTIFICATE SVG TEMPLATE ---------- */
+  function certSVG(o){
+    // o: {title, subtitle, name, role, desc, accent, accentDeep, ribbon}
+    return `<svg viewBox="0 0 1500 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.title} - ${o.role}">
+      <defs>
+        <linearGradient id="g_navy_${o.id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0c1d3d"/><stop offset="1" stop-color="#1b3a6b"/>
+        </linearGradient>
+        <linearGradient id="g_gold_${o.id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f6d27a"/><stop offset=".5" stop-color="#c8932f"/><stop offset="1" stop-color="#f6d27a"/>
+        </linearGradient>
+        <linearGradient id="g_acc_${o.id}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="${o.accent}"/><stop offset="1" stop-color="${o.accentDeep}"/>
+        </linearGradient>
+      </defs>
+
+      <!-- background -->
+      <rect width="1500" height="1000" fill="#fdfcfa"/>
+      <rect x="0" y="0" width="500" height="1000" fill="#f3f6fb"/>
+
+      <!-- corner navy swooshes -->
+      <path d="M0,0 L420,0 C250,120 120,260 0,470 Z" fill="url(#g_navy_${o.id})"/>
+      <path d="M0,0 L300,0 C180,90 80,200 0,360 Z" fill="url(#g_gold_${o.id})" opacity=".9"/>
+      <path d="M1500,1000 L1080,1000 C1250,880 1380,740 1500,530 Z" fill="url(#g_navy_${o.id})"/>
+      <path d="M1500,1000 L1200,1000 C1320,910 1420,800 1500,640 Z" fill="url(#g_gold_${o.id})" opacity=".9"/>
+
+      <!-- inner border -->
+      <rect x="34" y="34" width="1432" height="932" fill="none" stroke="url(#g_gold_${o.id})" stroke-width="4" rx="10"/>
+      <rect x="46" y="46" width="1408" height="908" fill="none" stroke="#1b3a6b" stroke-width="1.5" rx="8" opacity=".5"/>
+
+      <!-- header logos bar -->
+      <rect x="430" y="70" width="780" height="70" rx="35" fill="#fff" stroke="#e7ecf3"/>
+      <text x="540" y="105" font-family="'Baloo 2'" font-weight="800" font-size="26" fill="#1b3a6b">UNIVERSITAS</text>
+      <text x="540" y="130" font-family="'Baloo 2'" font-weight="800" font-size="26" fill="#c0392b">STEKOM</text>
+      <line x1="730" y1="82" x2="730" y2="128" stroke="#e0e6ee" stroke-width="2"/>
+      <text x="755" y="100" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="15" fill="#2b6e2b">SEKOLAH TINGGI ILMU EKONOMI</text>
+      <text x="755" y="124" font-family="'Baloo 2'" font-weight="800" font-size="24" fill="#1b6b3a">STEKOM</text>
+      <line x1="1000" y1="82" x2="1000" y2="128" stroke="#e0e6ee" stroke-width="2"/>
+      <text x="1025" y="100" font-family="'Plus Jakarta Sans'" font-weight="800" font-size="20" fill="#c0392b">Top<tspan fill="#1b3a6b">Loker</tspan><tspan font-size="13" fill="#888">.com</tspan></text>
+      <text x="1025" y="122" font-family="'Plus Jakarta Sans'" font-weight="600" font-size="12" fill="#777">Lowongan Kerjanya</text>
+
+      <!-- FKP badge top right -->
+      <g transform="translate(1245,165) rotate(-7)">
+        <rect x="-15" y="-40" width="230" height="120" rx="14" fill="#1b3a6b"/>
+        <text x="100" y="-5" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="26" fill="#ffc233">FESTIVAL</text>
+        <text x="100" y="28" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="30" fill="#fff">KARAKTER</text>
+        <text x="100" y="58" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="22" fill="#fff">PELAJAR <tspan fill="#5bb947" font-size="18">2026</tspan></text>
+      </g>
+
+      <!-- title -->
+      <text x="830" y="290" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="92" letter-spacing="4" fill="#16335e">SERTIFIKAT</text>
+      <g>
+        <rect x="600" y="320" width="460" height="48" rx="6" fill="#16335e"/>
+        <polygon points="600,320 575,344 600,368" fill="#0c1d3d"/>
+        <polygon points="1060,320 1085,344 1060,368" fill="#0c1d3d"/>
+        <text x="830" y="354" text-anchor="middle" font-family="'Baloo 2'" font-weight="700" font-size="30" letter-spacing="6" fill="#fff">${o.subtitle}</text>
+      </g>
+
+      <!-- given to -->
+      <text x="830" y="430" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-weight="500" font-size="26" fill="#3a4a5e">Diberikan kepada :</text>
+      <text x="830" y="520" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="78" fill="#c8932f">${o.name}</text>
+      <line x1="560" y1="548" x2="1100" y2="548" stroke="#d8b25a" stroke-width="2"/>
+      <polygon points="830,540 842,556 830,572 818,556" fill="#c8932f"/>
+
+      <!-- role -->
+      <text x="830" y="620" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-weight="500" font-size="24" fill="#3a4a5e">Sebagai :</text>
+      <text x="830" y="672" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="42" letter-spacing="1" fill="${o.accentDeep}">${o.role}</text>
+      <path d="M650,658 l40,-12 -10,12 10,12 z" fill="${o.accent}"/>
+      <path d="M1010,658 l-40,-12 10,12 -10,12 z" fill="${o.accent}"/>
+
+      <!-- desc -->
+      <text x="830" y="730" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-weight="500" font-size="22" fill="#3a4a5e">${o.desc}</text>
+      <text x="830" y="768" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-weight="800" font-size="30" fill="#16335e">FESTIVAL KARAKTER PELAJAR 2026</text>
+
+      <!-- place date -->
+      <text x="830" y="820" text-anchor="middle" font-family="'Playfair Display', serif" font-style="italic" font-weight="700" font-size="26" fill="#c8932f">Semarang, 25 Juni 2026</text>
+
+      <!-- signature -->
+      <text x="830" y="900" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-weight="800" font-size="26" fill="#16335e">Dr. Joseph Teguh Santoso, S.Kom., M.Kom.</text>
+      <line x1="640" y1="912" x2="1020" y2="912" stroke="#16335e" stroke-width="1.5"/>
+      <text x="830" y="935" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-weight="600" font-size="20" fill="#3a4a5e">Rektor Universitas STEKOM</text>
+
+      <!-- left accent ribbon -->
+      <rect x="80" y="430" width="340" height="56" rx="28" fill="url(#g_acc_${o.id})"/>
+      <text x="250" y="467" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="24" fill="#fff">${o.ribbon}</text>
+    </svg>`;
+  }
+
+  const certs=[
+    {id:"a", subtitle:"KEIKUTSERTAAN", name:"Nama Peserta", role:"PESERTA",
+     desc:"Atas partisipasi sebagai peserta dalam kegiatan",
+     accent:"#3aa0e0", accentDeep:"#1f6fb2", ribbon:"Sertifikat Resmi",
+     label:"📝 Sertifikat Keikutsertaan FKP"},
+    {id:"b", subtitle:"PENGHARGAAN", name:"Nama Peserta", role:"PESERTA TERFAVORIT",
+     desc:"Atas pencapaian sebagai peserta terfavorit dalam kegiatan",
+     accent:"#ff6b4a", accentDeep:"#e8467c", ribbon:"Terfavorit",
+     label:"⭐ Sertifikat Peserta Terfavorit"},
+    {id:"c", subtitle:"PENGHARGAAN", name:"Nama Peserta", role:"VOTER TERAKTIF",
+     desc:"Atas kontribusi vote terbanyak dalam kegiatan",
+     accent:"#5bb947", accentDeep:"#3d8f2e", ribbon:"Voter Teraktif",
+     label:"🗳️ Sertifikat Voter Teraktif"},
+  ];
+  document.getElementById('certGrid').innerHTML = certs.map(c=>`
+    <div class="cert-item reveal">
+      <div class="cert-label">${c.label}</div>
+      <div class="cert-frame">${certSVG(c)}</div>
+    </div>`).join("");
+
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
